@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sin Conexión - Fashion Store</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, sans-serif;
+        background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .offline-container {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        max-width: 400px;
+        width: 100%;
+      }
+
+      .offline-icon {
+        width: 80px;
+        height: 80px;
+        background: #fef3c7;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 40px;
+      }
+
+      h1 {
+        color: #1f2937;
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      p {
+        color: #6b7280;
+        font-size: 16px;
+        line-height: 1.5;
+        margin-bottom: 30px;
+      }
+
+      .retry-button {
+        background: #f59e0b;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-bottom: 15px;
+      }
+
+      .retry-button:hover {
+        background: #d97706;
+        transform: translateY(-2px);
+      }
+
+      .offline-features {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #e5e7eb;
+      }
+
+      .feature {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        color: #6b7280;
+        font-size: 14px;
+      }
+
+      .feature-icon {
+        margin-right: 10px;
+        color: #10b981;
+      }
+
+      .connection-status {
+        margin-top: 20px;
+        padding: 10px;
+        background: #fef3c7;
+        border-radius: 8px;
+        font-size: 12px;
+        color: #92400e;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="offline-container">
+      <div class="offline-icon">📱</div>
+      <h1>Sin Conexión</h1>
+      <p>
+        Parece que no tienes conexión a internet. Algunas funciones pueden no
+        estar disponibles.
+      </p>
+
+      <button class="retry-button" onclick="window.location.reload()">
+        Reintentar Conexión
+      </button>
+
+      <div class="offline-features">
+        <div class="feature">
+          <span class="feature-icon">✅</span>
+          Ver productos guardados en caché
+        </div>
+        <div class="feature">
+          <span class="feature-icon">✅</span>
+          Navegar por la aplicación
+        </div>
+        <div class="feature">
+          <span class="feature-icon">✅</span>
+          Revisar carrito guardado
+        </div>
+        <div class="feature">
+          <span class="feature-icon">❌</span>
+          Nuevas búsquedas
+        </div>
+      </div>
+
+      <div class="connection-status">
+        <strong>Estado:</strong> Sin conexión a internet
+      </div>
+    </div>
+
+    <script>
+      // Detectar cuando se restaura la conexión
+      window.addEventListener("online", () => {
+        window.location.reload();
+      });
+
+      // Mostrar estado de conexión en tiempo real
+      function updateConnectionStatus() {
+        const statusElement = document.querySelector(".connection-status");
+        if (navigator.onLine) {
+          statusElement.innerHTML =
+            "<strong>Estado:</strong> Conectado a internet";
+          statusElement.style.background = "#d1fae5";
+          statusElement.style.color = "#065f46";
+          setTimeout(() => {
+            window.location.reload();
+          }, 1000);
+        } else {
+          statusElement.innerHTML =
+            "<strong>Estado:</strong> Sin conexión a internet";
+          statusElement.style.background = "#fef3c7";
+          statusElement.style.color = "#92400e";
+        }
+      }
+
+      // Actualizar estado cada 2 segundos
+      setInterval(updateConnectionStatus, 2000);
+      updateConnectionStatus();
+    </script>
+  </body>
+</html>

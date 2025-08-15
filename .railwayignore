@@ -1,0 +1,42 @@
+# Archivos de desarrollo
+node_modules
+.git
+.gitignore
+README.md
+.env.local
+.env.development
+.env.test
+
+# Archivos de build temporales
+dist
+build
+.next
+.nuxt
+.cache
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Archivos de testing
+coverage
+.nyc_output
+
+# Archivos de documentación
+docs
+*.md
+
+# Scripts de desarrollo
+scripts/generate-icons.js
